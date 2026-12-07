@@ -1,3 +1,11 @@
+let number1, number2, answer;
+let question = 1;
+let attempt = 1;
+const TOTAL_QUESTIONS = 10;
+const TOTAL_ATTWMPTS = 3;
+let oppereator = "add";
+let difficulty = "easy";
+
 let i;
 const audioElements = document.querySelectorAll("audio");
 const audio = {
@@ -29,7 +37,6 @@ const calcButtons = document.querySelectorAll(".buttons button");
 //Find all elements of the display
 const displayElement = document.querySelectorAll(".display span");
 const display = makeObjectUsingList(displayElement);
-
 
 console.log("display", display);
 
@@ -99,23 +106,26 @@ function playRandomClick() {
     item.play();
 
 }
-
-
-
-
-
 //
 //GAME MECHANICS
 //
-
+function startGame(){
+    hide(sidebar.startForm);
+    show(sidebar.nextForm);
+}
 function setup() {
     i = 0;
     while (i < allButtons.length) {
         let button = allButtons[i];
         button.addEventListener("click", playRandomClick);
+       if (button.id === "startButton"){
+       button.addEventListener("click", startGame); 
+       }
         i++;
     }
     hideAllDisplayElements();
     disableCalcButtons();
+    hide(sidebar.win);
+    hide(sidebar.nextForm);
 }
 setup();
